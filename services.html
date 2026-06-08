@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Our Services | AVIKA Clinic</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <style>
+      /* ==========================
+PREMIUM EXTRA SMOOTH STYLES (GSAP OPTIMIZATIONS)
+========================== */
+
+      /* Prevents FOUC (Flash of Unstyled Content) */
+      .gsap-reveal,
+      .gsap-category-card,
+      .gsap-service-card,
+      .gsap-why-point,
+      .gsap-footer-reveal {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      /* ==========================
+PAGE HERO
+========================== */
+
+      .page-hero {
+        height: 500px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        color: #fff;
+      }
+
+      .hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+          url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=2000') center/cover;
+        z-index: -1;
+        transform: scale(1.12);
+      }
+
+      .page-hero h1 {
+        font-size: 70px;
+        font-weight: 800;
+        margin-bottom: 20px;
+      }
+
+      .breadcrumb-custom {
+        justify-content: center;
+      }
+
+      .breadcrumb-custom a {
+        color: #fff;
+        text-decoration: none;
+      }
+
+      /* ==========================
+SERVICE CATEGORY
+========================== */
+
+      .service-category {
+        padding: 120px 0;
+      }
+
+      .category-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 25px;
+        height: 500px;
+        box-shadow: var(--shadow);
+      }
+
+      .category-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .category-card:hover img {
+        transform: scale(1.08);
+      }
+
+      .category-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+
+        display: flex;
+        align-items: flex-end;
+        padding: 35px;
+        z-index: 2;
+      }
+
+      .category-content {
+        color: #fff;
+      }
+
+      .category-content h3 {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .category-content p {
+        margin-bottom: 20px;
+      }
+
+      /* ==========================
+ADDITIONAL REFINEMENTS
+========================== */
+
+      .section-padding {
+        padding: 120px 0;
+      }
+
+      .why-services {
+        padding: 120px 0;
+      }
+
+      .why-point {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        font-weight: 600;
+        transition: transform 0.5s ease;
+      }
+
+      .why-point:hover {
+        transform: translateX(5px);
+      }
+
+      .why-point i {
+        color: var(--gold);
+        font-size: 20px;
+      }
+
+      .service-card {
+        background: #fff;
+        padding: 35px;
+        border-radius: 25px;
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        height: 100%;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      }
+
+      .service-icon {
+        font-size: 40px;
+        margin-bottom: 20px;
+        display: inline-block;
+        transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .service-card:hover .service-icon {
+        transform: scale(1.15) rotate(5deg);
+      }
+
+      .service-card h4 {
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .service-card a {
+        color: var(--gold);
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-block;
+        margin-top: 15px;
+        transition: transform 0.3s ease;
+      }
+
+      .service-card:hover a {
+        transform: translateX(5px);
+      }
+
+      .cta-section {
+        position: relative;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="header-wrapper">
+      <div class="top-bar">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-6">
+              <i class="bi bi-telephone-fill"></i>
+              +91 86192 69508
+            </div>
+
+            <div class="col-md-6 text-md-end">
+              <i class="bi bi-envelope-fill"></i>
+              info@avikaclinic.com
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">A</div>
+
+            <div class="logo-text">
+              <h3>AVIKA</h3>
+              <span>Skin • Hair • Laser Clinic</span>
+            </div>
+          </a>
+
+          <button class="navbar-toggler bg-white" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Home</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">About</a>
+              </li>
+
+              <li class="nav-item dropdown modern-dropdown">
+                <a class="nav-link dropdown-toggle" href="services.html" role="button" aria-expanded="false"> Services </a>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="skin-treatments.html"><i class="bi bi-droplet"></i> Skin Treatments</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="hair-treatments.html"><i class="bi bi-scissors"></i> Hair Treatments</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="laser-treatments.html"><i class="bi bi-lightning"></i> Laser Treatments</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="aesthetic-dermatology.html"><i class="bi bi-stars"></i> Aesthetic Dermatology</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="cosmeticgynecology.html"><i class="bi bi-stars"></i> Cosmetic Gynecology</a>
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <a class="dropdown-item fw-bold" href="services.html">All Services <i class="bi bi-arrow-right"></i></a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="doctors.html">Doctors</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="gallery.html">Gallery</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="blog.html">Blog</a>
+              </li>
+
+              <li class="nav-item ms-lg-3">
+                <a href="appointment.html" class="btn-gold"> Book Appointment </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- HERO (Cinematic Zoom Deployed Behind Overlay Layers) -->
+    <section class="page-hero">
+      <div class="hero-bg"></div>
+      <div class="container text-center position-relative z-1 hero-text-box">
+        <h1>Our Treatments</h1>
+
+        <nav>
+          <ol class="breadcrumb breadcrumb-custom"></ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- CATEGORY SECTION -->
+
+    <section class="service-category bg-light">
+      <div class="container">
+        <div class="row g-4 categories-stagger-container">
+          <!-- SKIN -->
+
+          <div class="col-lg-4 gsap-category-card">
+            <div class="category-card">
+              <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1600" />
+
+              <div class="category-overlay">
+                <div class="category-content">
+                  <h3>Skin Treatments</h3>
+
+                  <p>Advanced dermatology and aesthetic skin procedures.</p>
+
+                  <a href="skin-treatments.html" class="btn-gold"> View Treatments </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HAIR -->
+
+          <div class="col-lg-4 gsap-category-card">
+            <div class="category-card">
+              <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1600" />
+
+              <div class="category-overlay">
+                <div class="category-content">
+                  <h3>Hair Treatments</h3>
+
+                  <p>Hair restoration, PRP therapy and hair care solutions.</p>
+
+                  <a href="hair-treatments.html" class="btn-gold"> View Treatments </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LASER -->
+
+          <div class="col-lg-4 gsap-category-card">
+            <div class="category-card">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1600" />
+
+              <div class="category-overlay">
+                <div class="category-content">
+                  <h3>Laser Treatments</h3>
+
+                  <p>Advanced laser systems for visible results.</p>
+
+                  <a href="laser-treatments.html" class="btn-gold"> View Treatments </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COSMETIC GYNECOLOGY -->
+
+          <div class="col-lg-4 gsap-category-card">
+            <div class="category-card">
+              <img src="https://swarnacosmetics.com/wp-content/uploads/2026/02/Mole-Removal-Surgery-2.jpg" />
+
+              <div class="category-overlay">
+                <div class="category-content">
+                  <h3>Cosmetic Gynecology</h3>
+
+                  <p>Advanced laser systems for visible results.</p>
+
+                  <a href="cosmeticgynecology.html" class="btn-gold"> View Treatments </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AESTHETIC DERMATOLOGY -->
+
+          <div class="col-lg-4 gsap-category-card">
+            <div class="category-card">
+              <img src="https://swarnacosmetics.com/wp-content/uploads/2026/05/hifu_under_100kb.jpg" />
+
+              <div class="category-overlay">
+                <div class="category-content">
+                  <h3>Aesthetic Dermatology</h3>
+
+                  <p>Advanced laser systems for visible results.</p>
+
+                  <a href="aesthetic-dermatology.html" class="btn-gold"> View Treatments </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================
+FEATURED TREATMENTS
+==================================== -->
+
+    <section class="featured-services section-padding">
+      <div class="container">
+        <div class="text-center mb-5 gsap-reveal">
+          <div class="section-tag">FEATURED TREATMENTS</div>
+
+          <h2 class="section-title">Popular Procedures At AVIKA</h2>
+
+          <p class="section-text mx-auto" style="max-width: 700px">
+            Our most requested skin, hair and laser treatments designed for visible and long-lasting results.
+          </p>
+        </div>
+
+        <div class="row g-4 services-stagger-container">
+          <!-- CARD 1 -->
+
+          <div class="col-lg-4 col-md-6 gsap-service-card">
+            <div class="service-card">
+              <div class="service-icon">✨</div>
+
+              <h4>Acne Treatment</h4>
+
+              <p>Advanced acne management and scar reduction procedures.</p>
+
+              <a href="skin-treatments.html"> Learn More → </a>
+            </div>
+          </div>
+
+          <!-- CARD 2 -->
+
+          <div class="col-lg-4 col-md-6 gsap-service-card">
+            <div class="service-card">
+              <div class="service-icon">🌿</div>
+
+              <h4>PRP Hair Therapy</h4>
+
+              <p>Natural hair growth stimulation using platelet-rich plasma.</p>
+
+              <a href="hair-treatments.html"> Learn More → </a>
+            </div>
+          </div>
+
+          <!-- CARD 3 -->
+
+          <div class="col-lg-4 col-md-6 gsap-service-card">
+            <div class="service-card">
+              <div class="service-icon">⚡</div>
+
+              <h4>Laser Hair Removal</h4>
+
+              <p>Safe, effective and painless laser hair reduction.</p>
+
+              <a href="laser-treatments.html"> Learn More → </a>
+            </div>
+          </div>
+
+          <!-- CARD 4 -->
+
+          <div class="col-lg-4 col-md-6 gsap-service-card">
+            <div class="service-card">
+              <div class="service-icon">💎</div>
+
+              <h4>Botox & Fillers</h4>
+
+              <p>Reduce wrinkles and restore youthful facial contours.</p>
+
+              <a href="skin-treatments.html"> Learn More → </a>
+            </div>
+          </div>
+
+          <!-- CARD 5 -->
+
+          <div class="col-lg-4 col-md-6 gsap-service-card">
+            <div class="service-card">
+              <div class="service-icon">💆</div>
+
+              <h4>Hydra Facial</h4>
+
+              <p>Deep cleansing, hydration and instant glowing skin.</p>
+
+              <a href="skin-treatments.html"> Learn More → </a>
+            </div>
+          </div>
+
+          <!-- CARD 6 -->
+
+          <div class="col-lg-4 col-md-6 gsap-service-card">
+            <div class="service-card">
+              <div class="service-icon">🔥</div>
+
+              <h4>CO2 Laser</h4>
+
+              <p>Advanced resurfacing for scars, pores and skin texture.</p>
+
+              <a href="laser-treatments.html"> Learn More → </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================
+WHY AVIKA
+==================================== -->
+
+    <section class="why-services section-padding bg-light">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 gsap-reveal reveal-left">
+            <img src="https://images.unsplash.com/photo-1580281657527-47f249e8f4df?q=80&w=1400" class="img-fluid rounded-4 shadow" />
+          </div>
+
+          <div class="col-lg-6 gsap-reveal reveal-right">
+            <div class="section-tag">WHY AVIKA</div>
+
+            <h2 class="section-title">Technology, Expertise & Results</h2>
+
+            <p class="section-text">
+              Our specialists combine years of clinical experience with advanced equipment to provide safe, effective and personalized
+              treatment plans.
+            </p>
+
+            <div class="why-points-stagger">
+              <div class="why-point gsap-why-point">
+                <i class="bi bi-check-circle-fill"></i>
+                FDA Approved Technologies
+              </div>
+
+              <div class="why-point gsap-why-point">
+                <i class="bi bi-check-circle-fill"></i>
+                Experienced Specialists
+              </div>
+
+              <div class="why-point gsap-why-point">
+                <i class="bi bi-check-circle-fill"></i>
+                Customized Treatment Plans
+              </div>
+
+              <div class="why-point gsap-why-point">
+                <i class="bi bi-check-circle-fill"></i>
+                International Care Standards
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================
+CTA SECTION
+==================================== -->
+
+    <section class="cta-section bg-dark text-white py-5 gsap-reveal">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <h2>Ready To Start Your Transformation?</h2>
+
+            <p class="m-0">Book your consultation and discover the right treatment for your needs.</p>
+          </div>
+
+          <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+            <a href="appointment.html" class="btn btn-light btn-lg rounded-pill px-4"> Book Appointment </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================
+FOOTER
+==================================== -->
+
+    <footer class="footer py-5 bg-dark text-white border-top border-secondary">
+      <div class="container">
+        <div class="row g-4 footer-stagger-container">
+          <div class="col-lg-4 gsap-footer-reveal">
+            <h4>AVIKA</h4>
+
+            <p class="text-white-50">
+              Premium Skin • Hair • Laser Clinic focused on delivering exceptional dermatology and aesthetic care.
+            </p>
+          </div>
+
+          <div class="col-lg-2 gsap-footer-reveal">
+            <h5>Quick Links</h5>
+
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+              <li class="mb-2"><a href="about.html" class="text-white-50 text-decoration-none">About</a></li>
+              <li class="mb-2"><a href="services.html" class="text-white-50 text-decoration-none">Services</a></li>
+              <li class="mb-2"><a href="contact.html" class="text-white-50 text-decoration-none">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 gsap-footer-reveal">
+            <h5>Treatments</h5>
+
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="skin-treatments.html" class="text-white-50 text-decoration-none">Skin Treatments</a></li>
+              <li class="mb-2"><a href="hair-treatments.html" class="text-white-50 text-decoration-none">Hair Treatments</a></li>
+              <li class="mb-2"><a href="laser-treatments.html" class="text-white-50 text-decoration-none">Laser Treatments</a></li>
+              <li class="mb-2"><a href="cosmeticgynecology.html" class="text-white-50 text-decoration-none"> Cosmetic Gynecology</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 gsap-footer-reveal">
+            <h5>Contact</h5>
+
+            <p class="text-white-50 mb-1">+91 86192 69508</p>
+            <p class="text-white-50 mb-1">info@avikaclinic.com</p>
+            <p class="text-white-50 mb-1">Jaipur, Rajasthan</p>
+          </div>
+        </div>
+
+        <hr class="border-secondary my-4" />
+
+        <div class="text-center text-white-50">© 2026 AVIKA Clinic. All Rights Reserved.</div>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/918619269508"
+      class="whatsapp-btn"
+      target="_blank"
+      style="
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 99;
+        background: #25d366;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        text-decoration: none;
+      "
+    >
+      <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- CORE SCRIPTS ENGINE -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+      // Initialize Context & Register Plugins
+      gsap.registerPlugin(ScrollTrigger);
+
+      window.addEventListener('DOMContentLoaded', () => {
+        // 1. Cinematic Hero Scale-Down & Text Fade Entry
+        const heroTl = gsap.timeline();
+        heroTl
+          .to('.hero-bg', { scale: 1, duration: 2.2, ease: 'power3.out' })
+          .from('.hero-text-box', { opacity: 0, y: 35, duration: 1.2, ease: 'power4.out' }, '-=1.5');
+
+        // 2. Main Grid Category Staggered Entry (Elegant Lift)
+        gsap.set('.gsap-category-card', { opacity: 0, y: 50, visibility: 'visible' });
+        gsap.to('.gsap-category-card', {
+          opacity: 1,
+          y: 0,
+          duration: 1.2,
+          ease: 'power4.out',
+          stagger: 0.15,
+          scrollTrigger: {
+            trigger: '.categories-stagger-container',
+            start: 'top 85%',
+            toggleActions: 'play none none none'
+          }
+        });
+
+        // 3. Section Text and Title Reveals
+        gsap.utils.toArray('.gsap-reveal').forEach(node => {
+          let props = { opacity: 1, visibility: 'visible', y: 0, x: 0, duration: 1.2, ease: 'power3.out' };
+
+          if (node.classList.contains('reveal-left')) {
+            gsap.set(node, { opacity: 0, x: -45, visibility: 'visible' });
+          } else if (node.classList.contains('reveal-right')) {
+            gsap.set(node, { opacity: 0, x: 45, visibility: 'visible' });
+          } else {
+            gsap.set(node, { opacity: 0, y: 45, visibility: 'visible' });
+          }
+
+          gsap.to(node, {
+            ...props,
+            scrollTrigger: {
+              trigger: node,
+              start: 'top 85%',
+              toggleActions: 'play none none none'
+            }
+          });
+        });
+
+        // 4. Featured Service Cards Grid Matrix
+        gsap.set('.gsap-service-card', { opacity: 0, y: 40, visibility: 'visible' });
+        gsap.to('.gsap-service-card', {
+          opacity: 1,
+          y: 0,
+          duration: 1.0,
+          ease: 'power3.out',
+          stagger: 0.12,
+          scrollTrigger: {
+            trigger: '.services-stagger-container',
+            start: 'top 80%'
+          }
+        });
+
+        // 5. Why Choose Box Keypoint Sequential Flows
+        gsap.set('.gsap-why-point', { opacity: 0, x: -25, visibility: 'visible' });
+        gsap.to('.gsap-why-point', {
+          opacity: 1,
+          x: 0,
+          duration: 0.8,
+          ease: 'power2.out',
+          stagger: 0.15,
+          scrollTrigger: {
+            trigger: '.why-points-stagger',
+            start: 'top 85%'
+          }
+        });
+
+        // 6. Global Footer Matrix Stagger
+        gsap.set('.gsap-footer-reveal', { opacity: 0, y: 25, visibility: 'visible' });
+        gsap.to('.gsap-footer-reveal', {
+          opacity: 1,
+          y: 0,
+          duration: 1.0,
+          ease: 'power2.out',
+          stagger: 0.1,
+          scrollTrigger: {
+            trigger: '.footer-stagger-container',
+            start: 'top 90%'
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog | AVIKA Clinic</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <style>
+      /* ===================================
+      HERO
+      =================================== */
+      .blog-hero {
+        height: 500px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=2000') center center/cover;
+      }
+
+      .blog-hero h1 {
+        font-size: clamp(36px, 6vw, 72px);
+        font-weight: 800;
+        margin-bottom: 20px;
+      }
+
+      .blog-hero p {
+        font-size: 20px;
+        max-width: 700px;
+        margin: auto;
+      }
+
+      /* ===================================
+      BLOG SECTION
+      =================================== */
+      .blog-section {
+        padding: 120px 0;
+        background: #f8f5ef;
+      }
+
+      /* ===================================
+      BLOG CARD
+      =================================== */
+      .blog-card {
+        background: #fff;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        margin-bottom: 40px;
+        transition: 0.4s;
+      }
+
+      .blog-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .blog-img {
+        height: 320px;
+        overflow: hidden;
+      }
+
+      .blog-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.6s;
+      }
+
+      .blog-card:hover img {
+        transform: scale(1.08);
+      }
+
+      .blog-content {
+        padding: 35px;
+      }
+
+      .blog-date {
+        color: #b8863b;
+        font-weight: 600;
+        margin-bottom: 15px;
+      }
+
+      .blog-content h3 {
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .blog-content p {
+        color: #666;
+        line-height: 1.8;
+      }
+
+      .read-btn {
+        background: #b8863b;
+        color: #fff;
+        padding: 12px 25px;
+        border-radius: 40px;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 15px;
+        transition: 0.3s;
+      }
+
+      .read-btn:hover {
+        background: #9c6e2e;
+        color: #fff;
+      }
+
+      /* ===================================
+      SIDEBAR
+      =================================== */
+      .sidebar-box {
+        background: #fff;
+        padding: 30px;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        margin-bottom: 30px;
+      }
+
+      .sidebar-box h4 {
+        margin-bottom: 25px;
+        font-weight: 700;
+      }
+
+      .search-box {
+        height: 55px;
+        border-radius: 12px;
+      }
+
+      .category-list li {
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      .category-list li:last-child {
+        border: none;
+      }
+
+      .category-list a {
+        text-decoration: none;
+        color: #444;
+        transition: 0.3s;
+      }
+
+      .category-list a:hover {
+        color: #b8863b;
+        padding-left: 5px;
+      }
+
+      /* ===================================
+      RECENT POSTS
+      =================================== */
+      .recent-post {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .recent-post img {
+        width: 80px;
+        height: 80px;
+        border-radius: 12px;
+        object-fit: cover;
+      }
+
+      .recent-post h6 {
+        font-size: 15px;
+        margin-bottom: 5px;
+      }
+
+      /* ===================================
+      NEWSLETTER
+      =================================== */
+      .newsletter {
+        padding: 100px 0;
+        background: #111;
+        color: #fff;
+        text-align: center;
+      }
+
+      .newsletter input {
+        height: 60px;
+        border: none;
+        border-radius: 50px 0 0 50px;
+        padding-left: 25px;
+      }
+
+      .newsletter .btn {
+        height: 60px;
+        border-radius: 0 50px 50px 0;
+        padding: 0 35px;
+        background: #b8863b;
+        border: none;
+        color: #fff;
+      }
+
+      /* ===================================
+      UI HELPERS
+      =================================== */
+      .btn-gold {
+        background: #b8863b;
+        color: #fff;
+        padding: 12px 30px;
+        border-radius: 40px;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.3s;
+      }
+
+      .btn-gold:hover {
+        background: #9c6e2e;
+        color: #fff;
+      }
+
+      .pagination .page-link {
+        color: #b8863b;
+        border: none;
+        margin: 0 5px;
+        border-radius: 10px;
+      }
+
+      .pagination .active .page-link {
+        background: #b8863b;
+        color: #fff;
+      }
+
+      .whatsapp-btn {
+        position: fixed;
+        right: 25px;
+        bottom: 25px;
+        width: 65px;
+        height: 65px;
+        background: #25d366;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        text-decoration: none;
+        z-index: 999;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: 0.3s;
+      }
+
+      .whatsapp-btn:hover {
+        color: #fff;
+        transform: scale(1.08);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="header-wrapper">
+      <div class="top-bar">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-6">
+              <i class="bi bi-telephone-fill"></i>
+              +91 86192 69508
+            </div>
+
+            <div class="col-md-6 text-md-end">
+              <i class="bi bi-envelope-fill"></i>
+              info@avikaclinic.com
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">A</div>
+
+            <div class="logo-text">
+              <h3>AVIKA</h3>
+              <span>Skin • Hair • Laser Clinic</span>
+            </div>
+          </a>
+
+          <button class="navbar-toggler bg-white" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Home</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">About</a>
+              </li>
+
+              <li class="nav-item dropdown modern-dropdown">
+                <a class="nav-link dropdown-toggle" href="services.html" role="button" aria-expanded="false"> Services </a>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="skin-treatments.html"><i class="bi bi-droplet"></i> Skin Treatments</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="hair-treatments.html"><i class="bi bi-scissors"></i> Hair Treatments</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="laser-treatments.html"><i class="bi bi-lightning"></i> Laser Treatments</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="aesthetic-dermatology.html"><i class="bi bi-stars"></i> Aesthetic Dermatology</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="cosmeticgynecology.html"><i class="bi bi-stars"></i> Cosmetic Gynecology</a>
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <a class="dropdown-item fw-bold" href="services.html">All Services <i class="bi bi-arrow-right"></i></a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="doctors.html">Doctors</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="gallery.html">Gallery</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="blog.html">Blog</a>
+              </li>
+
+              <li class="nav-item ms-lg-3">
+                <a href="appointment.html" class="btn-gold"> Book Appointment </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <section class="blog-hero">
+      <div class="container">
+        <div class="section-tag mb-2 text-uppercase tracking-wider" style="color: #b8863b; font-weight: 600">AVIKA BLOG</div>
+        <h1>Skin, Hair & Aesthetic Insights</h1>
+        <p>Expert advice, treatment guides and beauty insights from AVIKA specialists.</p>
+      </div>
+    </section>
+
+    <section class="blog-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8">
+            <div class="blog-card" data-aos="fade-up">
+              <div class="blog-img">
+                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1600" alt="Healthy & Glowing Skin" />
+              </div>
+              <div class="blog-content">
+                <div class="blog-date"><i class="bi bi-calendar3"></i> 12 January 2026</div>
+                <h3>7 Daily Habits For Healthy & Glowing Skin</h3>
+                <p>
+                  Discover simple dermatologist-approved habits that help maintain healthy, radiant skin naturally while reducing early
+                  signs of aging.
+                </p>
+                <a href="#" class="read-btn"> Read More </a>
+              </div>
+            </div>
+
+            <div class="blog-card" data-aos="fade-up" data-aos-delay="100">
+              <div class="blog-img">
+                <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1600" alt="Laser Hair Removal" />
+              </div>
+              <div class="blog-content">
+                <div class="blog-date"><i class="bi bi-calendar3"></i> 04 January 2026</div>
+                <h3>Everything You Need To Know About Laser Hair Removal</h3>
+                <p>Learn how laser hair removal works, who is an ideal candidate, expected results and treatment benefits.</p>
+                <a href="#" class="read-btn"> Read More </a>
+              </div>
+            </div>
+
+            <div class="blog-card" data-aos="fade-up" data-aos-delay="200">
+              <div class="blog-img">
+                <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?q=80&w=1600" alt="Hair Fall Treatments" />
+              </div>
+              <div class="blog-content">
+                <div class="blog-date"><i class="bi bi-calendar3"></i> 28 December 2025</div>
+                <h3>Hair Fall: Causes, Prevention & Modern Treatments</h3>
+                <p>Understand the most common reasons behind hair loss and explore effective treatment options available today.</p>
+                <a href="#" class="read-btn"> Read More </a>
+              </div>
+            </div>
+
+            <div class="blog-card" data-aos="fade-up">
+              <div class="blog-img">
+                <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=1600" alt="Anti-Aging Treatments" />
+              </div>
+              <div class="blog-content">
+                <div class="blog-date"><i class="bi bi-calendar3"></i> 18 December 2025</div>
+                <h3>Anti-Aging Treatments That Actually Work</h3>
+                <p>Explore the latest anti-aging procedures including Botox, fillers, lasers and skin rejuvenation therapies.</p>
+                <a href="#" class="read-btn"> Read More </a>
+              </div>
+            </div>
+
+            <div class="blog-card" data-aos="fade-up">
+              <div class="blog-img">
+                <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=1600" alt="PRP Therapy" />
+              </div>
+              <div class="blog-content">
+                <div class="blog-date"><i class="bi bi-calendar3"></i> 10 December 2025</div>
+                <h3>PRP Therapy For Hair & Skin Rejuvenation</h3>
+                <p>Discover how Platelet Rich Plasma therapy stimulates natural healing and improves treatment outcomes.</p>
+                <a href="#" class="read-btn"> Read More </a>
+              </div>
+            </div>
+
+            <div class="blog-card" data-aos="fade-up">
+              <div class="blog-img">
+                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1600" alt="Cosmetic Gynecology" />
+              </div>
+              <div class="blog-content">
+                <div class="blog-date"><i class="bi bi-calendar3"></i> 01 December 2025</div>
+                <h3>Cosmetic Gynecology: Modern Women's Wellness Solutions</h3>
+                <p>A complete guide to advanced cosmetic gynecology treatments designed for confidence, comfort and wellness.</p>
+                <a href="#" class="read-btn"> Read More </a>
+              </div>
+            </div>
+
+            <nav class="mt-5">
+              <ul class="pagination justify-content-center">
+                <li class="page-item active">
+                  <a class="page-link" href="#">1</a>
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="#">2</a>
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="#">3</a>
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="#">
+                    <i class="bi bi-chevron-right"></i>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <aside class="col-lg-4 mt-5 mt-lg-0">
+            <div class="sidebar-box" data-aos="fade-left">
+              <h4>Search Articles</h4>
+              <input type="text" class="form-control search-box" placeholder="Search blog posts..." />
+            </div>
+
+            <div class="sidebar-box" data-aos="fade-left" data-aos-delay="100">
+              <h4>Categories</h4>
+              <ul class="list-unstyled category-list">
+                <li><a href="skin-treatments.html"> Skin Treatments </a></li>
+                <li><a href="hair-treatments.html"> Hair Treatments </a></li>
+                <li><a href="laser-treatments.html"> Laser Treatments </a></li>
+                <li><a href="cosmeticgynecology.html"> Cosmetic Gynecology </a></li>
+                <li><a href="aesthetic-dermatology.html"> Body Treatments</a></li>
+                <li><a href="#"> PRP Therapy </a></li>
+              </ul>
+            </div>
+
+            <div class="sidebar-box" data-aos="fade-left" data-aos-delay="200">
+              <h4>Recent Posts</h4>
+              <div class="recent-post">
+                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=500" alt="Skin Care Routine" />
+                <div>
+                  <h6>Healthy Skin Care Routine</h6>
+                  <small class="text-muted"> January 2026 </small>
+                </div>
+              </div>
+              <div class="recent-post">
+                <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=500" alt="Laser Hair Removal Guide" />
+                <div>
+                  <h6>Laser Hair Removal Guide</h6>
+                  <small class="text-muted"> January 2026 </small>
+                </div>
+              </div>
+              <div class="recent-post">
+                <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?q=80&w=500" alt="Hair Fall Solutions" />
+                <div>
+                  <h6>Hair Fall Solutions</h6>
+                  <small class="text-muted"> December 2025 </small>
+                </div>
+              </div>
+            </div>
+
+            <div class="sidebar-box text-center" data-aos="fade-left">
+              <i class="bi bi-heart-pulse fs-1 text-warning"></i>
+              <h4 class="mt-3">Need Expert Advice?</h4>
+              <p>Schedule a consultation with AVIKA specialists today.</p>
+              <a href="appointment.html" class="btn-gold"> Book Appointment </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="container">
+        <div data-aos="zoom-in">
+          <h2 class="mb-4">Subscribe To Our Newsletter</h2>
+          <p class="mb-5">Get the latest skin, hair and wellness tips directly in your inbox.</p>
+          <div class="row justify-content-center">
+            <div class="col-lg-7">
+              <div class="input-group">
+                <input type="email" class="form-control" placeholder="Enter your email address" />
+                <button class="btn">Subscribe</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 text-center bg-light">
+      <div class="container">
+        <h2 class="mb-3">Start Your Transformation Journey</h2>
+        <p class="mb-4">Book a consultation and let our experts guide you.</p>
+        <a href="appointment.html" class="btn-gold"> Book Appointment </a>
+      </div>
+    </section>
+
+    <footer class="footer py-5 bg-dark text-white border-top border-secondary">
+      <div class="container">
+        <div class="row g-4 footer-stagger-container">
+          <div class="col-lg-4 gsap-footer-reveal">
+            <h4>AVIKA</h4>
+
+            <p class="text-white-50">
+              Premium Skin • Hair • Laser Clinic focused on delivering exceptional dermatology and aesthetic care.
+            </p>
+          </div>
+
+          <div class="col-lg-2 gsap-footer-reveal">
+            <h5>Quick Links</h5>
+
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+              <li class="mb-2"><a href="about.html" class="text-white-50 text-decoration-none">About</a></li>
+              <li class="mb-2"><a href="services.html" class="text-white-50 text-decoration-none">Services</a></li>
+              <li class="mb-2"><a href="contact.html" class="text-white-50 text-decoration-none">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 gsap-footer-reveal">
+            <h5>Treatments</h5>
+
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="skin-treatments.html" class="text-white-50 text-decoration-none">Skin Treatments</a></li>
+              <li class="mb-2"><a href="hair-treatments.html" class="text-white-50 text-decoration-none">Hair Treatments</a></li>
+              <li class="mb-2"><a href="laser-treatments.html" class="text-white-50 text-decoration-none">Laser Treatments</a></li>
+              <li class="mb-2"><a href="cosmeticgynecology.html" class="text-white-50 text-decoration-none"> Cosmetic Gynecology</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 gsap-footer-reveal">
+            <h5>Contact</h5>
+
+            <p class="text-white-50 mb-1">+91 86192 69508</p>
+            <p class="text-white-50 mb-1">info@avikaclinic.com</p>
+            <p class="text-white-50 mb-1">Jaipur, Rajasthan</p>
+          </div>
+        </div>
+
+        <hr class="border-secondary my-4" />
+
+        <div class="text-center text-white-50">© 2026 AVIKA Clinic. All Rights Reserved.</div>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/918619269508"
+      class="whatsapp-btn"
+      target="_blank"
+      style="
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 99;
+        background: #25d366;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        text-decoration: none;
+      "
+    >
+      <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 1000,
+        once: true
+      });
+      // 6. Global Footer Matrix Stagger
+      gsap.set('.gsap-footer-reveal', { opacity: 0, y: 25, visibility: 'visible' });
+      gsap.to('.gsap-footer-reveal', {
+        opacity: 1,
+        y: 0,
+        duration: 1.0,
+        ease: 'power2.out',
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: '.footer-stagger-container',
+          start: 'top 90%'
+        }
+      });
+    </script>
+  </body>
+</html>

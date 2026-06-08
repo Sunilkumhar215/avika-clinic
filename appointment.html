@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Appointment | AVIKA Clinic</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+      .page-hero {
+        height: 450px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+          url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=2000') center/cover;
+      }
+      .booking-section {
+        padding: 120px 0;
+        background: #f8f5ef;
+      }
+      .booking-form {
+        background: #fff;
+        padding: 50px;
+        border-radius: 25px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+      }
+      .booking-form .form-control,
+      .booking-form .form-select {
+        height: 58px;
+        border-radius: 12px;
+      }
+      .booking-form textarea {
+        height: 140px !important;
+        resize: none;
+      }
+      .info-card {
+        background: #fff;
+        padding: 35px;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        margin-bottom: 25px;
+      }
+      .info-card i {
+        font-size: 40px;
+        color: #b8863b;
+        margin-bottom: 15px;
+        display: block;
+      }
+      .benefit-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+      .benefit-item i {
+        color: #b8863b;
+        margin-right: 12px;
+        font-size: 18px;
+      }
+      .section-padding {
+        padding: 80px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ==================================== HEADER & NAVBAR ==================================== -->
+    <div class="header-wrapper">
+      <div class="top-bar">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-6"><i class="bi bi-telephone-fill"></i> +91 86192 69508</div>
+            <div class="col-md-6 text-md-end"><i class="bi bi-envelope-fill"></i> info@avikaclinic.com</div>
+          </div>
+        </div>
+      </div>
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">A</div>
+            <div class="logo-text">
+              <h3>AVIKA</h3>
+              <span>Skin • Hair • Laser Clinic</span>
+            </div>
+          </a>
+          <button class="navbar-toggler bg-white" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+              <li class="nav-item dropdown modern-dropdown">
+                <a class="nav-link dropdown-toggle" href="services.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Services
+                </a>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="skin-treatments.html"><i class="bi bi-droplet"></i> Skin Treatments</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="hair-treatments.html"><i class="bi bi-scissors"></i> Hair Treatments</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="laser-treatments.html"><i class="bi bi-lightning"></i> Laser Treatments</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="aesthetic-dermatology.html"><i class="bi bi-stars"></i> Aesthetic Dermatology</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="cosmeticgynecology.html"><i class="bi bi-stars"></i> Cosmetic Gynecology</a>
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <a class="dropdown-item fw-bold" href="services.html">All Services <i class="bi bi-arrow-right"></i></a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+              <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+              <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+              <li class="nav-item ms-lg-3">
+                <a href="appointment.html" class="btn-gold active"> Book Appointment </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ==================================== HERO SECTION ==================================== -->
+    <section class="page-hero">
+      <div class="container" data-aos="fade-up" data-aos-duration="1200">
+        <h1>Book Appointment</h1>
+        <p class="lead mt-3">Schedule your consultation with AVIKA specialists</p>
+      </div>
+    </section>
+
+    <!-- ==================================== BOOKING SECTION ==================================== -->
+    <section class="booking-section">
+      <div class="container">
+        <div class="row g-5">
+          <!-- FORM -->
+          <div class="col-lg-8" data-aos="fade-right" data-aos-duration="1000">
+            <div class="booking-form">
+              <div class="section-tag">BOOK NOW</div>
+              <h2 class="section-title mb-4">Appointment Request</h2>
+              <form id="appointmentForm">
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <input type="text" class="form-control" placeholder="Full Name" required />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <input type="tel" class="form-control" placeholder="Phone Number" required />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <input type="email" class="form-control" placeholder="Email Address" required />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <select class="form-select" required>
+                      <option value="" selected disabled>Select Service</option>
+                      <option value="skin">Skin Treatment</option>
+                      <option value="hair">Hair Treatment</option>
+                      <option value="laser">Laser Treatment</option>
+                      <option value="gynecology">Cosmetic Gynecology</option>
+                      <option value="consultation">Consultation</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <select class="form-select" required>
+                      <option value="" selected disabled>Select Doctor</option>
+                      <option value="dr-avika">Dr. Avika Sharma</option>
+                      <option value="dr-rahul">Dr. Rahul Mehta</option>
+                      <option value="dr-neha">Dr. Neha Kapoor</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <input type="date" id="appointmentDate" class="form-control" required />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <select class="form-select" required>
+                      <option value="" selected disabled>Preferred Time</option>
+                      <option value="10am">10:00 AM</option>
+                      <option value="11am">11:00 AM</option>
+                      <option value="12pm">12:00 PM</option>
+                      <option value="2pm">02:00 PM</option>
+                      <option value="3pm">03:00 PM</option>
+                      <option value="4pm">04:00 PM</option>
+                      <option value="5pm">05:00 PM</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <select class="form-select" required>
+                      <option value="" selected disabled>Gender</option>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                  <div class="col-12 mb-3">
+                    <textarea class="form-control" placeholder="Describe your concern (Optional)"></textarea>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn-gold border-0 w-100 py-3">Confirm Appointment</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- SIDEBAR -->
+          <div class="col-lg-4" data-aos="fade-left" data-aos-duration="1000">
+            <div class="info-card">
+              <i class="bi bi-clock-history"></i>
+              <h4>Clinic Hours</h4>
+              <p class="mb-1"><strong>Monday - Friday:</strong></p>
+              <p class="text-muted">09:00 AM - 08:00 PM</p>
+              <p class="mb-1"><strong>Saturday:</strong></p>
+              <p class="text-muted">09:00 AM - 06:00 PM</p>
+            </div>
+            <div class="info-card">
+              <i class="bi bi-heart-pulse"></i>
+              <h4>Why Choose AVIKA?</h4>
+              <div class="benefit-item">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>Experienced Specialists</span>
+              </div>
+              <div class="benefit-item">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>Modern Equipment</span>
+              </div>
+              <div class="benefit-item">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>Personalized Care</span>
+              </div>
+              <div class="benefit-item">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>Trusted Results</span>
+              </div>
+            </div>
+            <div class="info-card">
+              <i class="bi bi-telephone-fill"></i>
+              <h4>Emergency Contact</h4>
+              <p class="h5 text-dark">+91 86192 69508</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================== FAQ SECTION ==================================== -->
+    <section class="section-padding bg-light">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <div class="section-tag">FAQ</div>
+          <h2 class="section-title">Appointment Questions</h2>
+        </div>
+        <div class="accordion border-0 shadow-sm rounded-4 overflow-hidden" id="appointmentFaq" data-aos="fade-up">
+          <div class="accordion-item border-0">
+            <h2 class="accordion-header">
+              <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#faq1">How do I book an appointment?</button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#appointmentFaq">
+              <div class="accordion-body bg-white text-muted">
+                Simply fill out the appointment form and our team will contact you for confirmation.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item border-0 border-top">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">
+                Can I reschedule my appointment?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#appointmentFaq">
+              <div class="accordion-body bg-white text-muted">Yes, appointments can be rescheduled based on availability.</div>
+            </div>
+          </div>
+          <div class="accordion-item border-0 border-top">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq3">
+                Do I need a prior consultation?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#appointmentFaq">
+              <div class="accordion-body bg-white text-muted">For most treatments, an initial consultation is recommended.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================== CTA SECTION ==================================== -->
+    <section class="cta-section bg-dark text-white py-5 gsap-reveal">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <h2>Ready To Start Your Transformation?</h2>
+
+            <p class="m-0">Book your consultation and discover the right treatment for your needs.</p>
+          </div>
+
+          <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+            <a href="appointment.html" class="btn btn-light btn-lg rounded-pill px-4"> Book Appointment </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================== SUCCESS MODAL ==================================== -->
+    <div class="modal fade" id="appointmentModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+          <div class="modal-body text-center p-5">
+            <div style="font-size: 70px; color: #b8863b">
+              <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <h3 class="mt-3">Appointment Request Submitted</h3>
+            <p class="mt-3 text-muted">
+              Thank you for choosing AVIKA Clinic. Our team will contact you shortly to confirm your appointment.
+            </p>
+            <button class="btn-gold border-0 mt-3 px-4 py-2" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================== FOOTER ==================================== -->
+    <footer class="footer py-5 bg-dark text-white border-top border-secondary">
+      <div class="container">
+        <div class="row g-4 footer-stagger-container">
+          <div class="col-lg-4 gsap-footer-reveal">
+            <h4>AVIKA</h4>
+
+            <p class="text-white-50">
+              Premium Skin • Hair • Laser Clinic focused on delivering exceptional dermatology and aesthetic care.
+            </p>
+          </div>
+
+          <div class="col-lg-2 gsap-footer-reveal">
+            <h5>Quick Links</h5>
+
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+              <li class="mb-2"><a href="about.html" class="text-white-50 text-decoration-none">About</a></li>
+              <li class="mb-2"><a href="services.html" class="text-white-50 text-decoration-none">Services</a></li>
+              <li class="mb-2"><a href="contact.html" class="text-white-50 text-decoration-none">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 gsap-footer-reveal">
+            <h5>Treatments</h5>
+
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="skin-treatments.html" class="text-white-50 text-decoration-none">Skin Treatments</a></li>
+              <li class="mb-2"><a href="hair-treatments.html" class="text-white-50 text-decoration-none">Hair Treatments</a></li>
+              <li class="mb-2"><a href="laser-treatments.html" class="text-white-50 text-decoration-none">Laser Treatments</a></li>
+              <li class="mb-2"><a href="cosmeticgynecology.html" class="text-white-50 text-decoration-none"> Cosmetic Gynecology</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 gsap-footer-reveal">
+            <h5>Contact</h5>
+
+            <p class="text-white-50 mb-1">+91 86192 69508</p>
+            <p class="text-white-50 mb-1">info@avikaclinic.com</p>
+            <p class="text-white-50 mb-1">Jaipur, Rajasthan</p>
+          </div>
+        </div>
+
+        <hr class="border-secondary my-4" />
+
+        <div class="text-center text-white-50">© 2026 AVIKA Clinic. All Rights Reserved.</div>
+      </div>
+    </footer>
+
+    <!-- ==================================== WHATSAPP FLOATING BUTTON ==================================== -->
+    <a
+      href="https://wa.me/918619269508"
+      class="whatsapp-btn"
+      target="_blank"
+      style="
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 99;
+        background: #25d366;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        text-decoration: none;
+      "
+    >
+      <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+      // Initialize Animations
+      AOS.init({
+        duration: 1000,
+        once: true,
+        offset: 100
+      });
+
+      // Prevent Selection of Past Dates
+      const dateInput = document.getElementById('appointmentDate');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+      }
+
+      // Handle Form Submission
+      document.getElementById('appointmentForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        let modal = new bootstrap.Modal(document.getElementById('appointmentModal'));
+        modal.show();
+        this.reset();
+      });
+      // 6. Global Footer Matrix Stagger
+      gsap.set('.gsap-footer-reveal', { opacity: 0, y: 25, visibility: 'visible' });
+      gsap.to('.gsap-footer-reveal', {
+        opacity: 1,
+        y: 0,
+        duration: 1.0,
+        ease: 'power2.out',
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: '.footer-stagger-container',
+          start: 'top 90%'
+        }
+      });
+    </script>
+  </body>
+</html>

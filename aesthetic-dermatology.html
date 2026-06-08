@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Aesthetic Dermatology | AVIKA Clinic</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <style>
+      :root {
+        --gold: #b8863b;
+        --dark: #111111;
+        --light-bg: #f8f5ef;
+      }
+
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* GLOBAL COMPONENT STYLES */
+      .section-tag {
+        color: var(--gold);
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+        font-size: 14px;
+      }
+
+      .section-title {
+        font-weight: 800;
+        color: var(--dark);
+      }
+
+      .btn-gold {
+        background: var(--gold);
+        color: #fff;
+        padding: 14px 30px;
+        border-radius: 40px;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 600;
+        transition: 0.3s;
+        border: none;
+      }
+
+      .btn-gold:hover {
+        background: #9c6e2e;
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      /* HERO */
+      .page-hero {
+        height: 550px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=2000') center center/cover;
+      }
+
+      .page-hero h1 {
+        font-size: clamp(38px, 6vw, 72px);
+        font-weight: 800;
+      }
+
+      .page-hero p {
+        font-size: clamp(16px, 2vw, 20px);
+        max-width: 800px;
+        margin: auto;
+      }
+
+      /* INTRO */
+      .intro-section {
+        padding: 120px 0;
+        background: #fff;
+      }
+
+      .intro-img {
+        overflow: hidden;
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+      }
+
+      .intro-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .intro-content h2 {
+        font-weight: 800;
+        margin-bottom: 25px;
+      }
+
+      .intro-content p {
+        line-height: 1.9;
+        color: #666;
+      }
+
+      /* SERVICES & BENEFITS */
+      .service-section {
+        padding: 120px 0;
+        background: var(--light-bg);
+      }
+
+      .service-card {
+        background: #fff;
+        padding: 40px;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        height: 100%;
+        transition: 0.4s;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .service-card i {
+        font-size: 55px;
+        color: var(--gold);
+        margin-bottom: 20px;
+        display: block;
+      }
+
+      .service-card h4 {
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .service-card p {
+        color: #666;
+        line-height: 1.8;
+      }
+
+      /* BENEFIT ITEMS (ANTI AGING SECTION) */
+      .benefit-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 15px;
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      .benefit-item i {
+        color: var(--gold);
+        font-size: 20px;
+      }
+
+      /* FAQ ACCORDION CUSTOMIZATION */
+      .accordion-item {
+        border: none;
+        margin-bottom: 15px;
+        border-radius: 15px !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+      }
+
+      .accordion-button:not(.collapsed) {
+        background-color: var(--light-bg);
+        color: var(--gold);
+      }
+
+      .accordion-button:focus {
+        box-shadow: none;
+        border-color: rgba(184, 134, 59, 0.2);
+      }
+
+      /* CTA SECTION */
+      .cta-section {
+        padding: 100px 0;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url('https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=2000') center center/cover;
+        color: #fff;
+      }
+
+      .cta-section h2 {
+        font-size: clamp(28px, 4vw, 48px);
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      /* FOOTER */
+      .footer {
+        background: var(--dark);
+        color: rgba(255, 255, 255, 0.7);
+        padding: 80px 0 30px 0;
+      }
+
+      .footer h4,
+      .footer h5 {
+        color: #fff;
+        font-weight: 700;
+        margin-bottom: 25px;
+      }
+
+      .footer a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        transition: 0.3s;
+        display: inline-block;
+        margin-bottom: 10px;
+      }
+
+      .footer a:hover {
+        color: var(--gold);
+        padding-left: 5px;
+      }
+
+      /* WHATSAPP FLOAT BUTTON */
+      .whatsapp-btn {
+        position: fixed;
+        right: 25px;
+        bottom: 25px;
+        width: 65px;
+        height: 65px;
+        background: #25d366;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        text-decoration: none;
+        z-index: 999;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: 0.3s;
+      }
+
+      .whatsapp-btn:hover {
+        color: #fff;
+        transform: scale(1.08);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="header-wrapper">
+      <div class="top-bar">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-6"><i class="bi bi-telephone-fill"></i> +91 86192 69508</div>
+            <div class="col-md-6 text-md-end"><i class="bi bi-envelope-fill"></i> info@avikaclinic.com</div>
+          </div>
+        </div>
+      </div>
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">A</div>
+            <div class="logo-text">
+              <h3>AVIKA</h3>
+              <span>Skin • Hair • Laser Clinic</span>
+            </div>
+          </a>
+          <button class="navbar-toggler bg-white" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+              <li class="nav-item dropdown modern-dropdown">
+                <a class="nav-link dropdown-toggle" href="services.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Services
+                </a>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="skin-treatments.html"><i class="bi bi-droplet"></i> Skin Treatments</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="hair-treatments.html"><i class="bi bi-scissors"></i> Hair Treatments</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="laser-treatments.html"><i class="bi bi-lightning"></i> Laser Treatments</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="aesthetic-dermatology.html"><i class="bi bi-stars"></i> Aesthetic Dermatology</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="cosmeticgynecology.html"><i class="bi bi-stars"></i> Cosmetic Gynecology</a>
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <a class="dropdown-item fw-bold" href="services.html">All Services <i class="bi bi-arrow-right"></i></a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+              <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+              <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+              <li class="nav-item ms-lg-3">
+                <a href="appointment.html" class="btn-gold">Book Appointment</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <!-- HERO -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-tag" style="color: #fff">AVIKA AESTHETICS</div>
+        <h1>Aesthetic Dermatology</h1>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="intro-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6" data-aos="fade-right">
+            <div class="intro-img">
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1600" alt="Aesthetic Care" />
+            </div>
+          </div>
+          <div class="col-lg-6" data-aos="fade-left">
+            <div class="intro-content">
+              <div class="section-tag">ABOUT AESTHETICS</div>
+              <h2>Enhance Your Natural Beauty</h2>
+              <p>
+                Aesthetic Dermatology focuses on improving skin texture, tone, hydration and overall appearance through advanced
+                non-surgical procedures.
+              </p>
+              <p>At AVIKA Clinic, we offer customized aesthetic solutions using modern technology and dermatologist-approved treatments.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="service-section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <div class="section-tag">OUR TREATMENTS</div>
+          <h2 class="section-title">Popular Aesthetic Procedures</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="service-card" data-aos="fade-up">
+              <i class="bi bi-droplet-half"></i>
+              <h4>HydraFacial</h4>
+              <p>Deep cleansing, hydration and instant skin glow treatment.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+              <i class="bi bi-stars"></i>
+              <h4>Chemical Peels</h4>
+              <p>Improve pigmentation, acne marks and skin texture.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+              <i class="bi bi-heart-pulse"></i>
+              <h4>PRP Therapy</h4>
+              <p>Natural skin rejuvenation using growth factor technology.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+              <i class="bi bi-magic"></i>
+              <h4>Skin Brightening</h4>
+              <p>Advanced treatments for radiant and youthful skin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTOX & FILLERS -->
+    <section class="py-5 bg-white">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6" data-aos="fade-right">
+            <div class="section-tag">ANTI AGING</div>
+            <h2 class="section-title mb-4">Botox & Dermal Fillers</h2>
+            <p class="text-muted mb-4">
+              Reduce fine lines, wrinkles and volume loss with advanced anti-aging injectable treatments performed by experienced
+              professionals.
+            </p>
+            <div class="benefit-item">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Smoother Skin Appearance</span>
+            </div>
+            <div class="benefit-item">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Natural Looking Results</span>
+            </div>
+            <div class="benefit-item">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Quick Recovery Time</span>
+            </div>
+          </div>
+          <div class="col-lg-6" data-aos="fade-left">
+            <img
+              src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=1600"
+              class="img-fluid rounded-4 shadow"
+              alt="Anti Aging Treatment"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="service-section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <div class="section-tag">BENEFITS</div>
+          <h2 class="section-title">Why Choose Aesthetic Dermatology?</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="service-card text-center" data-aos="zoom-in">
+              <i class="bi bi-stars"></i>
+              <h4>Youthful Skin</h4>
+              <p>Improve overall skin quality and glow.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="service-card text-center" data-aos="zoom-in" data-aos-delay="100">
+              <i class="bi bi-heart"></i>
+              <h4>Boost Confidence</h4>
+              <p>Feel confident with healthier skin.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="service-card text-center" data-aos="zoom-in" data-aos-delay="200">
+              <i class="bi bi-shield-check"></i>
+              <h4>Safe Procedures</h4>
+              <p>Modern and dermatologist-approved methods.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="service-card text-center" data-aos="zoom-in" data-aos-delay="300">
+              <i class="bi bi-lightning-charge"></i>
+              <h4>Fast Results</h4>
+              <p>Visible improvements with minimal downtime.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="py-5 bg-white">
+      <div class="container">
+        <div class="text-center mb-5">
+          <div class="section-tag">GALLERY</div>
+          <h2 class="section-title">Clinic & Treatment Environment</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-12" data-aos="fade-up">
+            <img
+              src="https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=1200"
+              class="img-fluid rounded-4 shadow"
+              alt="Clinic Interior"
+            />
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <img
+              src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=1200"
+              class="img-fluid rounded-4 shadow"
+              alt="Treatment Room"
+            />
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <img
+              src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1200"
+              class="img-fluid rounded-4 shadow"
+              alt="Equipment Setup"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <div class="text-center mb-5">
+          <div class="section-tag">FAQ</div>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="accordion max-w-3xl mx-auto" id="faq" style="max-width: 800px; margin: 0 auto">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#faq1">Are aesthetic treatments safe?</button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+              <div class="accordion-body">Yes, treatments are performed using approved technologies under expert supervision.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">How long do results last?</button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">Results vary depending on the procedure and individual skin condition.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq3">Is there downtime?</button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">Most treatments have minimal downtime and quick recovery.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section text-center">
+      <div class="container">
+        <div data-aos="zoom-in">
+          <h2>Reveal Your Best Skin Today</h2>
+          <p class="mb-4">Book your personalized aesthetic consultation at AVIKA Clinic.</p>
+          <a href="appointment.html" class="btn btn-light btn-lg rounded-pill px-5 fw-bold" style="color: var(--gold)">
+            Book Appointment
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer py-5 bg-dark text-white border-top border-secondary">
+      <div class="container">
+        <div class="row g-4 footer-stagger-container">
+          <div class="col-lg-4 gsap-footer-reveal">
+            <h4>AVIKA</h4>
+
+            <p class="text-white-50">
+              Premium Skin • Hair • Laser Clinic focused on delivering exceptional dermatology and aesthetic care.
+            </p>
+          </div>
+
+          <div class="col-lg-2 gsap-footer-reveal">
+            <h5>Quick Links</h5>
+
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+              <li class="mb-2"><a href="about.html" class="text-white-50 text-decoration-none">About</a></li>
+              <li class="mb-2"><a href="services.html" class="text-white-50 text-decoration-none">Services</a></li>
+              <li class="mb-2"><a href="contact.html" class="text-white-50 text-decoration-none">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 gsap-footer-reveal">
+            <h5>Treatments</h5>
+
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="skin-treatments.html" class="text-white-50 text-decoration-none">Skin Treatments</a></li>
+              <li class="mb-2"><a href="hair-treatments.html" class="text-white-50 text-decoration-none">Hair Treatments</a></li>
+              <li class="mb-2"><a href="laser-treatments.html" class="text-white-50 text-decoration-none">Laser Treatments</a></li>
+              <li class="mb-2"><a href="cosmeticgynecology.html" class="text-white-50 text-decoration-none"> Cosmetic Gynecology</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 gsap-footer-reveal">
+            <h5>Contact</h5>
+
+            <p class="text-white-50 mb-1">+91 86192 69508</p>
+            <p class="text-white-50 mb-1">info@avikaclinic.com</p>
+            <p class="text-white-50 mb-1">Jaipur, Rajasthan</p>
+          </div>
+        </div>
+
+        <hr class="border-secondary my-4" />
+
+        <div class="text-center text-white-50">© 2026 AVIKA Clinic. All Rights Reserved.</div>
+      </div>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <a
+      href="https://wa.me/918619269508"
+      class="whatsapp-btn"
+      target="_blank"
+      style="
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 99;
+        background: #25d366;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        text-decoration: none;
+      "
+    >
+      <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 1000,
+        once: true
+      });
+      // 6. Global Footer Matrix Stagger
+      gsap.set('.gsap-footer-reveal', { opacity: 0, y: 25, visibility: 'visible' });
+      gsap.to('.gsap-footer-reveal', {
+        opacity: 1,
+        y: 0,
+        duration: 1.0,
+        ease: 'power2.out',
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: '.footer-stagger-container',
+          start: 'top 90%'
+        }
+      });
+    </script>
+  </body>
+</html>
